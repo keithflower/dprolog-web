@@ -1,0 +1,8 @@
+node_modules/
+.shadow-cljs/
+public/js/
+public/swipl/
+out/
+.nrepl-port
+.DS_Store
+.claude/

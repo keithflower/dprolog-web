@@ -1,0 +1,373 @@
+/* Catppuccin Mocha color palette */
+:root {
+  --base: #1e1e2e;
+  --mantle: #181825;
+  --crust: #11111b;
+  --surface0: #313244;
+  --surface1: #45475a;
+  --surface2: #585b70;
+  --overlay0: #6c7086;
+  --overlay1: #7f849c;
+  --text: #cdd6f4;
+  --subtext0: #a6adc8;
+  --subtext1: #bac2de;
+  --blue: #89b4fa;
+  --green: #a6e3a1;
+  --red: #f38ba8;
+  --yellow: #f9e2af;
+  --peach: #fab387;
+  --mauve: #cba6f7;
+  --teal: #94e2d5;
+  --lavender: #b4befe;
+  --flamingo: #f2cdcd;
+  --rosewater: #f5e0dc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--base);
+  color: var(--text);
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 14px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  padding: 2px;
+  gap: 0;
+}
+
+.loading-screen {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--subtext0);
+}
+
+.panel {
+  background: var(--mantle);
+  border: 1px solid var(--surface0);
+  border-radius: 6px;
+  padding: 12px;
+  overflow: auto;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--surface0);
+}
+
+.panel-header h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Drag handle between editor and right panels */
+.drag-handle {
+  width: 6px;
+  cursor: col-resize;
+  background: var(--surface0);
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.drag-handle:hover,
+.drag-handle.dragging {
+  background: var(--blue);
+}
+
+/* Right column holds results + explanation stacked */
+.right-column {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Editor panel — left side */
+.editor {
+  width: 50%;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.editor textarea {
+  flex: 1;
+  background: var(--base);
+  color: var(--text);
+  border: 1px solid var(--surface0);
+  border-radius: 4px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+
+.editor textarea:focus {
+  border-color: var(--blue);
+}
+
+.query-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.query-bar input {
+  flex: 1;
+  background: var(--base);
+  color: var(--text);
+  border: 1px solid var(--surface0);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.query-bar input:focus {
+  border-color: var(--blue);
+}
+
+.query-bar button, .btn {
+  background: var(--surface0);
+  color: var(--text);
+  border: 1px solid var(--surface1);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.query-bar button:hover, .btn:hover {
+  background: var(--surface1);
+  border-color: var(--surface2);
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: var(--crust);
+  border-color: var(--blue);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-small {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+select {
+  background: var(--surface0);
+  color: var(--text);
+  border: 1px solid var(--surface1);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+select:focus {
+  border-color: var(--blue);
+}
+
+/* Suggestions */
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.suggestion {
+  background: var(--surface0);
+  color: var(--lavender);
+  border: 1px solid var(--surface1);
+  border-radius: 3px;
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.suggestion:hover {
+  background: var(--surface1);
+  color: var(--blue);
+}
+
+/* Toggle */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--subtext0);
+}
+
+.toggle-row label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toggle-row input[type="checkbox"] {
+  accent-color: var(--blue);
+}
+
+/* Results panel */
+.results {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.answer {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 0;
+}
+
+.answer-yes { color: var(--green); }
+.answer-no { color: var(--red); }
+.answer-undecided { color: var(--yellow); }
+.answer-unknown { color: var(--overlay1); }
+.answer-contradictory { color: var(--peach); }
+.answer-error { color: var(--red); }
+
+.result-detail {
+  color: var(--subtext1);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* Explanation panel */
+.explanation {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.explanation-content {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--subtext1);
+  white-space: pre-wrap;
+  font-family: inherit;
+}
+
+.explanation-content .highlight {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Prolog output */
+.prolog-output {
+  background: var(--base);
+  border: 1px solid var(--surface0);
+  border-radius: 4px;
+  padding: 10px;
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  overflow: auto;
+  flex: 1;
+}
+
+/* Status indicators */
+.status {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.status-ready {
+  background: var(--green);
+  color: var(--crust);
+}
+
+.status-loading {
+  background: var(--yellow);
+  color: var(--crust);
+}
+
+.status-error {
+  background: var(--red);
+  color: var(--crust);
+}
+
+/* Syntax help */
+.syntax-help {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--subtext0);
+}
+
+.syntax-help code {
+  color: var(--mauve);
+  background: var(--surface0);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.syntax-help dt {
+  color: var(--blue);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.syntax-help dd {
+  margin-left: 16px;
+  margin-bottom: 2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mantle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--surface2);
+}
